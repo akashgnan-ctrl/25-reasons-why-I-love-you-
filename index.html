@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25 Reasons Why I Love You ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #050817;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+#stars-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, #192653 0%, transparent 35%),
+    radial-gradient(circle at 80% 70%, #29143e 0%, transparent 40%),
+    linear-gradient(145deg, #030611, #10132b, #080617);
+}
+
+#stars-bg::before,
+#stars-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(1px 1px at 90px 80px, white, transparent),
+    radial-gradient(2px 2px at 160px 150px, #f8d98a, transparent),
+    radial-gradient(1px 1px at 220px 40px, white, transparent),
+    radial-gradient(2px 2px at 280px 190px, #c5d5ff, transparent);
+  background-size: 300px 220px;
+  animation: drift 35s linear infinite;
+}
+
+#stars-bg::after {
+  opacity: .4;
+  transform: scale(1.5);
+  animation-duration: 55s;
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-220px); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  min-height: 100vh;
+  padding: 65px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #e8c982;
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  line-height: 1.15;
+  font-weight: normal;
+  color: #f7e6c1;
+  text-shadow: 0 0 25px #e8b85b66;
+}
+
+h2 {
+  font-size: clamp(29px, 7vw, 43px);
+  font-weight: normal;
+  color: #f5dfad;
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 1.8;
+  color: #d6d6e6;
+}
+
+.intro-text {
+  max-width: 520px;
+  margin: 25px auto;
+  font-size: 17px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.gold-button {
+  margin-top: 28px;
+  padding: 15px 28px;
+  border: 1px solid #d9b66e;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #d6b46c, #f5e2ac);
+  color: #181324;
+  font-size: 16px;
+  box-shadow: 0 0 25px #d6b46c55;
+  transition: .3s;
+}
+
+.gold-button:active {
+  transform: scale(.96);
+}
+
+.scroll-note {
+  margin-top: 45px;
+  color: #aaaac4;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.heart {
+  color: #ff8ba9;
+  font-size: 38px;
+  margin-bottom: 22px;
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+#reasons {
+  padding-top: 75px;
+}
+
+.section-description {
+  max-width: 500px;
+  margin: 0 auto 35px;
+}
+
+.star-grid {
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px 10px;
+  margin: 15px auto;
+}
+
+.star {
+  border: none;
+  background: transparent;
+  color: #f4d68d;
+  font-size: 34px;
+  text-shadow: 0 0 12px #f4d68d;
+  transition: .25s;
+  animation: twinkle 2s infinite alternate;
+}
+
+.star:nth-child(3n) { animation-delay: .5s; }
+.star:nth-child(4n) { animation-delay: 1s; }
+
+.star:active {
+  transform: scale(1.4);
+}
+
+.star span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: #c8c8dc;
+  margin-top: 4px;
+  text-shadow: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+#reason-box {
+  display: none;
+  width: min(100%, 480px);
+  padding: 28px 22px;
+  margin: 30px auto 0;
+  border: 1px solid #c8a55b88;
+  border-radius: 20px;
+  background: #15152ddd;
+  box-shadow: 0 0 35px #d4ae6040;
+  animation: appear .5s ease;
+}
+
+#reason-box h3 {
+  color: #f4d68d;
+  font-size: 23px;
+  margin-bottom: 14px;
+  font-weight: normal;
+}
+
+#reason-text {
+  font-size: 17px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.photo-section {
+  padding-top: 80px;
+}
+
+.photo-grid {
+  width: min(100%, 900px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.photo-card {
+  overflow: hidden;
+  border: 1px solid #c6a45d66;
+  border-radius: 15px;
+  background: #17172a;
+  box-shadow: 0 8px 25px #0008;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.photo-card img:active {
+  transform: scale(1.04);
+}
+
+.photo-caption {
+  padding: 12px 8px;
+  color: #f1dba9;
+  font-size: 13px;
+}
+
+.final-section {
+  background: radial-gradient(ellipse at center, #21163866, transparent 70%);
+}
+
+.final-heart {
+  font-size: 80px;
+  color: #ff9ab5;
+  text-shadow: 0 0 35px #ff7da8;
+  animation: heartbeat 1.7s infinite;
+  margin: 25px 0;
+}
+
+.final-message {
+  max-width: 600px;
+  font-size: 19px;
+  margin: 20px auto;
+}
+
+.signature {
+  color: #f1d18c;
+  margin-top: 35px;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 25px 15px;
+  color: #8d8da8;
+  font-size: 12px;
+}
+
+@media (max-width: 420px) {
+  .star-grid { gap: 14px 5px; }
+  .star { font-size: 29px; }
+  .photo-card img { height: 180px; }
+}
+</style>
+</head>
+
+<body>
+<div id="stars-bg"></div>
+
+<main>
+
+<section id="home">
+  <div class="heart">♥</div>
+  <div class="eyebrow">A little universe made for you</div>
+  <h1>My Favourite Star<br>Is You, Vinolia</h1>
+  <p class="intro-text">
+    Somewhere in this endless universe, among billions of stars,
+    my heart found its favourite one. And that star will always be you.
+  </p>
+  <button class="gold-button" onclick="startJourney()">
+    Enter Our Little Universe ✨
+  </button>
+  <div class="scroll-note">MADE WITH LOVE, JUST FOR YOU</div>
+</section>
+
+<section id="reasons">
+  <div class="eyebrow">A constellation of love</div>
+  <h2>25 Reasons Why I Love You</h2>
+  <p class="section-description">
+    Every star holds a little reason. Tap each one and discover
+    something my heart wants you to know.
+  </p>
+
+  <div class="star-grid" id="star-grid"></div>
+
+  <div id="reason-box">
+    <h3 id="reason-title"></h3>
+    <p id="reason-text"></p>
+  </div>
+
+  <p style="margin-top:35px;font-size:13px;color:#aaaac4">
+    Every star you open is another reason to smile. ❤️
+  </p>
+</section>
+
+<section class="photo-section">
+  <div class="eyebrow">My favourite memories</div>
+  <h2>A Little Gallery of You</h2>
+  <p class="section-description">
+    If I could keep my favourite moments in the stars,
+    they would all look a little like these.
+  </p>
+
+  <div class="photo-grid">
+
+    <div class="photo-card">
+      <img src="1697868213236.jpg" alt="A favourite memory">
+      <div class="photo-caption">A face my heart loves ❤️</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="1703527399867.jpg" alt="A beautiful memory">
+      <div class="photo-caption">My favourite kind of happiness</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="68fcf25c-dcae-4800-a8a7-aa132652b147.png" alt="A special memory">
+      <div class="photo-caption">A moment worth keeping ✨</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="81cb2613-cd1a-4666-9b95-74ea684fee76.png" alt="A lovely memory">
+      <div class="photo-caption">Beautiful, just like you</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="9bc6de0f-5ca1-4e2f-ad38-62ede043ade8.png" alt="A treasured memory">
+      <div class="photo-caption">One of my favourite sights</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="IMG-20251027-WA0011.jpg" alt="A special photograph">
+      <div class="photo-caption">A picture, a thousand feelings</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="IMG-20261225-WA0057.jpg" alt="A Christmas memory">
+      <div class="photo-caption">A memory close to my heart</div>
+    </div>
+
+    <div class="photo-card">
+      <img src="e590040e-1043-48a6-b60f-72d691062199.png" alt="A favourite photograph">
+      <div class="photo-caption">My favourite person, always</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="final-section">
+  <div class="eyebrow">And one last thing...</div>
+  <h2>In a Universe Full of Stars</h2>
+  <div class="final-heart">♥</div>
+  <p class="final-message">
+    Out of all the stars in the universe, I'd still choose you.
+    Not just today, not just tomorrow, but in every lifetime,
+    in every universe, and in every version of my story.
+  </p>
+
+  <p class="final-message">
+    You are not just a part of my world, Vinolia.
+    You make my world beautiful.
+  </p>
+
+  <div class="signature">
+    Forever choosing you,<br>
+    Your Bava ❤️
+  </div>
+</section>
+
+</main>
+
+<footer>
+  A universe of love, created for Vinolia ❤️
+</footer>
+
+<script>
+const reasons = [
+  "Because your smile can make even my most ordinary day feel beautiful.",
+  "Because you make my heart feel at home.",
+  "Because even a simple conversation with you means so much to me.",
+  "Because your happiness matters to me more than you know.",
+  "Because you are the first person I want to share my good news with.",
+  "Because you make ordinary moments feel special.",
+  "Because I love the way you are, without needing you to be anyone else.",
+  "Because you bring a different kind of happiness into my life.",
+  "Because even when we are apart, you are always close to my heart.",
+  "Because I can never get tired of seeing your face.",
+  "Because you make me look forward to tomorrow.",
+  "Because your little habits are precious to me.",
+  "Because I love making memories with you.",
+  "Because you inspire me to become a better person.",
+  "Because your presence makes everything feel a little brighter.",
+  "Because I want to celebrate your victories and stand beside you in difficult days.",
+  "Because I love the sound of your laughter.",
+  "Because you make my world feel less lonely.",
+  "Because no matter how busy the day gets, I always find a moment to think of you.",
+  "Because I want to keep discovering new things about you.",
+  "Because you are beautiful in ways words cannot explain.",
+  "Because I want to create countless memories with you.",
+  "Because you make love feel like something worth believing in.",
+  "Because my heart keeps choosing you, every single day.",
+  "Because you are you. And that will always be my favourite reason."
+];
+
+const grid = document.getElementById("star-grid");
+
+reasons.forEach((reason, index) => {
+  const button = document.createElement("button");
+  button.className = "star";
+  button.innerHTML = "✦<span>" + (index + 1) + "</span>";
+
+  button.addEventListener("click", () => {
+    document.getElementById("reason-title").textContent =
+      "Reason " + (index + 1) + " ❤️";
+
+    document.getElementById("reason-text").textContent = reason;
+
+    const box = document.getElementById("reason-box");
+    box.style.display = "block";
+    box.style.animation = "none";
+    void box.offsetWidth;
+    box.style.animation = "appear .5s ease";
+
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  grid.appendChild(button);
+});
+
+function startJourney() {
+  document.getElementById("reasons").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
